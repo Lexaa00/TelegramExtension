@@ -11,13 +11,17 @@ A Chrome extension for Telegram Web that simulates “disappearing photos” by 
 Disappearing Photos for Telegram Web
 
 • Injects a script into the page context to access Telegram Web internals.
+
 • Hooks into Telegram Web’s Webpack modules to discover upload/sending helpers.
+
 • Sends images using Telegram Web’s internal upload helpers (reverse-engineering approach).
+
 • Applies a timed UI expiration: outgoing images disappear after X seconds and are replaced with an “expired” placeholder.
 
 Notes / Limitations
 
 • The “TTL” behavior is implemented client-side (UI).
+
 • In some cases, trying to send true server-side ttlSeconds can fail due to internal Telegram Web checks, which may prevent the message from reaching the server (so mobile won’t show it).
 
 Installation
@@ -39,7 +43,10 @@ Make sure you have Google Chrome and developer mode enabled for extensions.
 
 How It Works (High-Level)
 • content.js runs in the extension context and injects inject.js into the page.
+
 • inject.js runs inside Telegram Web’s page context, hooks Webpack, and exposes helper functions.
+
 • Communication between extension and injected script is done via window.postMessage.
+
 • A MutationObserver tracks outgoing images and triggers the “expire” UI logic.
 
